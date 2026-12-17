@@ -142,15 +142,12 @@ ON CONFLICT (name, tag_type) DO NOTHING;
 -- ----------------------------------------
 -- 8. 全文搜索支持
 -- ----------------------------------------
--- 为菜名、步骤、小贴士建立 GIN 索引，便于关键词搜索
+-- 为菜名建立 GIN 索引，便于关键词搜索
 CREATE INDEX IF NOT EXISTS idx_recipes_title ON recipes USING gin(to_tsvector('simple', title));
-CREATE INDEX IF NOT EXISTS idx_recipes_steps ON recipes USING gin(to_tsvector('simple', array_to_string(steps, ' ')));
-CREATE INDEX IF NOT EXISTS idx_recipes_tips ON recipes USING gin(to_tsvector('simple', array_to_string(tips, ' ')));
 
 -- 数组字段 GIN 索引，加速标签筛选
 CREATE INDEX IF NOT EXISTS idx_recipes_methods ON recipes USING gin(cooking_methods);
 CREATE INDEX IF NOT EXISTS idx_recipes_scenes ON recipes USING gin(scenes);
-CREATE INDEX IF NOT EXISTS idx_recipes_ingredients ON recipes USING gin(ingredients);
 
 -- 更新时间触发器
 CREATE OR REPLACE FUNCTION update_updated_at_column()
@@ -215,3 +212,19 @@ CREATE POLICY "Allow service role full access recipe_tags"
 
 CREATE POLICY "Allow service role full access extraction_tasks"
     ON extraction_tasks FOR ALL TO service_role USING (true) WITH CHECK (true);
+
+-- ----------------------------------------
+-- 10. 表权限授予（GRANT）
+-- ----------------------------------------
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+
+-- 确保后续新建的表也自动授权
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+    GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO anon;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+    GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+    GRANT ALL PRIVILEGES ON TABLES TO service_role;

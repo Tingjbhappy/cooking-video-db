@@ -60,8 +60,8 @@ class RecipeDB:
         return resp.data[0] if resp.data else {}
 
     def get_recipe(self, recipe_id: str) -> Optional[Dict[str, Any]]:
-        resp = self.client.table("recipes").select("*, ingredients:recipe_ingredients(*, ingredient:ingredients(*)), tags:recipe_tags(*, tag:tags(*))").eq("id", recipe_id).single().execute()
-        return resp.data
+        resp = self.client.table("recipes").select("*, ingredients:recipe_ingredients(*, ingredient:ingredients(*)), tags:recipe_tags(*, tag:tags(*))").eq("id", recipe_id).limit(1).execute()
+        return resp.data[0] if resp and resp.data else None
 
     def search_recipes(
         self,
@@ -97,12 +97,12 @@ class RecipeDB:
     # ---------------- 食材 ----------------
     def get_or_create_ingredient(self, name: str, category: Optional[str] = None) -> Dict[str, Any]:
         """获取或创建食材"""
-        resp = self.client.table("ingredients").select("*").eq("name", name).maybe_single().execute()
-        if resp.data:
-            return resp.data
+        resp = self.client.table("ingredients").select("*").eq("name", name).limit(1).execute()
+        if resp and resp.data:
+            return resp.data[0]
 
         insert_resp = self.client.table("ingredients").insert({"name": name, "category": category}).execute()
-        return insert_resp.data[0] if insert_resp.data else {}
+        return insert_resp.data[0] if insert_resp and insert_resp.data else {}
 
     def link_ingredient(
         self,
@@ -123,11 +123,11 @@ class RecipeDB:
 
     # ---------------- 标签 ----------------
     def get_or_create_tag(self, name: str, tag_type: str) -> Dict[str, Any]:
-        resp = self.client.table("tags").select("*").eq("name", name).eq("tag_type", tag_type).maybe_single().execute()
-        if resp.data:
-            return resp.data
+        resp = self.client.table("tags").select("*").eq("name", name).eq("tag_type", tag_type).limit(1).execute()
+        if resp and resp.data:
+            return resp.data[0]
         insert_resp = self.client.table("tags").insert({"name": name, "tag_type": tag_type}).execute()
-        return insert_resp.data[0] if insert_resp.data else {}
+        return insert_resp.data[0] if insert_resp and insert_resp.data else {}
 
     def link_tag(self, recipe_id: str, tag_id: str) -> Dict[str, Any]:
         data = {"recipe_id": recipe_id, "tag_id": tag_id}

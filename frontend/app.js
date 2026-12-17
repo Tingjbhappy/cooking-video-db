@@ -1,6 +1,6 @@
 // Supabase 配置（请替换为你的项目信息）
-const SUPABASE_URL = 'https://your-project.supabase.co';
-const SUPABASE_ANON_KEY = 'your-anon-key';
+const SUPABASE_URL = 'https://zlavtwiuqabagzlzubuy.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsYXZ0d2l1cWFiYWd6bHp1YnV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0OTY3MTUsImV4cCI6MjExMzA3MjcxNX0.rvXMSSB_kDKNDUJccCxegusRHv0t0dQzePQKyJ4Wqcc';
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 

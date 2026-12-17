@@ -1,0 +1,37 @@
+{
+  "title": "芝士玉米粒三明治",
+  "subtitle": "好利来同款",
+  "video_url": "https://www.bilibili.com/video/BV1xxxxx",
+  "source_author": "测试UP主",
+  "cover_image": "",
+  "duration_min": 15,
+  "difficulty": "简单",
+  "serving_size": "1个（2人分食）",
+  "category": "西式简餐/三明治",
+  "cooking_methods": ["烤"],
+  "scenes": ["早餐", "下午茶", "儿童加餐", "便当"],
+  "ingredients": [
+    {"name": "吐司", "quantity": "2片", "note": ""},
+    {"name": "甜玉米粒", "quantity": "适量", "note": "水果玉米"},
+    {"name": "火腿片", "quantity": "1片", "note": ""},
+    {"name": "芝士片", "quantity": "1片", "note": ""},
+    {"name": "马苏里拉芝士碎", "quantity": "适量", "note": ""},
+    {"name": "蛋黄沙拉酱", "quantity": "适量", "note": ""},
+    {"name": "海苔肉松", "quantity": "适量", "note": ""},
+    {"name": "蛋黄液", "quantity": "少许", "note": "刷表面"},
+    {"name": "欧芹碎", "quantity": "少许", "note": "装饰"}
+  ],
+  "steps": [
+    "吐司切边，涂一层蛋黄沙拉酱",
+    "铺上火腿片和芝士片",
+    "撒上甜玉米粒和马苏里拉芝士碎",
+    "撒上海苔肉松，盖上另一片吐司",
+    "表面刷蛋黄液，撒欧芹碎",
+    "烤箱180度烤8-10分钟至表面金黄"
+  ],
+  "tips": [
+    "芝士要多放才能拉丝",
+    "玉米粒提前沥干水分",
+    "烤箱温度根据自家烤箱调整"
+  ]
+}

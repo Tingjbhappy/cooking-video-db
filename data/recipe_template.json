@@ -1,0 +1,30 @@
+{
+  "title": "菜名",
+  "subtitle": "副标题（可选，如：好利来同款）",
+  "video_url": "https://www.bilibili.com/video/BVxxxxx",
+  "source_author": "UP主/作者名",
+  "cover_image": "",
+  "duration_min": 15,
+  "difficulty": "简单",
+  "serving_size": "1个（2人分食）",
+  "category": "西式简餐/三明治",
+  "cooking_methods": ["烤"],
+  "scenes": ["早餐", "下午茶", "儿童加餐", "便当"],
+  "ingredients": [
+    {"name": "吐司", "quantity": "2片", "note": ""},
+    {"name": "甜玉米粒", "quantity": "适量", "note": "水果玉米"},
+    {"name": "火腿片", "quantity": "1片", "note": ""},
+    {"name": "芝士片", "quantity": "1片", "note": ""},
+    {"name": "马苏里拉芝士碎", "quantity": "适量", "note": ""}
+  ],
+  "steps": [
+    "吐司切边，涂一层蛋黄沙拉酱",
+    "铺上火腿片和芝士片",
+    "撒上甜玉米粒和马苏里拉芝士碎",
+    "烤箱180度烤8-10分钟至表面金黄"
+  ],
+  "tips": [
+    "芝士要多放才能拉丝",
+    "玉米粒提前沥干水分"
+  ]
+}

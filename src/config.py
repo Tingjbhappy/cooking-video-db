@@ -41,7 +41,5 @@ def check_env():
         missing.append("SUPABASE_URL")
     if not SUPABASE_KEY:
         missing.append("SUPABASE_KEY")
-    if not OPENAI_API_KEY:
-        missing.append("OPENAI_API_KEY")
     if missing:
         raise EnvironmentError(f"缺少环境变量: {', '.join(missing)}")
