@@ -1,0 +1,19 @@
+# Supabase
+supabase>=2.3.0
+
+# 视频下载与处理
+yt-dlp>=2024.4.9
+
+# 音频转录（可选本地 Whisper）
+openai-whisper>=20231117
+
+# HTTP 请求
+requests>=2.31.0
+httpx>=0.27.0
+
+# 工具
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+
+# 测试
+pytest>=8.0.0

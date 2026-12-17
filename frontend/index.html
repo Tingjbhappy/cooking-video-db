@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美食教程库 · 检索页</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>美食教程库 · 检索页</h1>
+      <p class="meta">
+        数据源：Supabase 美食数据库 |
+        <a href="../scripts/run_extraction.py" target="_blank">添加教程</a>
+      </p>
+    </header>
+
+    <section class="search-panel">
+      <div class="search-row">
+        <label for="keyword">关键词</label>
+        <input
+          id="keyword"
+          type="text"
+          placeholder="菜名 / 原料 / 做法 / 避坑，如「芝士」「15分钟」"
+          autocomplete="off"
+        />
+        <button id="resetBtn" class="btn-secondary">重置</button>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">做法</div>
+        <div class="filter-options" id="methodFilters"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">场景</div>
+        <div class="filter-options" id="sceneFilters"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">难度</div>
+        <div class="filter-options" id="difficultyFilters"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">耗时</div>
+        <div class="filter-options" id="timeFilters"></div>
+      </div>
+    </section>
+
+    <section class="results-header">
+      共 <span id="totalCount">0</span> 道
+    </section>
+
+    <section id="results" class="results"></section>
+
+    <footer class="footer">
+      <p>美食视频结构化数据库 · Powered by Supabase + OpenAI</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
